@@ -51,7 +51,7 @@ export default function PersonalNote() {
         count += 1
         setTypedCharacters(count)
         if (count >= totalCharacters) window.clearInterval(interval)
-      }, 24)
+      }, 18)
     }
 
     if (typeof IntersectionObserver === 'undefined') {

@@ -30,8 +30,24 @@ export default function PersonalNote() {
   const noteRef = useRef(null)
   const startedRef = useRef(false)
   const reducedMotion = useReducedMotion()
-  const paragraphs = useMemo(() => content.note.map(splitGraphemes), [])
-  const totalCharacters = paragraphs.reduce((total, paragraph) => total + paragraph.length, 0)
+
+  const lines = useMemo(() => {
+    const { kicker, greeting, paragraphs, signoff, closing, signature } = content.note
+    return [
+      { text: kicker, className: 'personal-note__kicker' },
+      { text: greeting, className: 'personal-note__greeting' },
+      ...paragraphs.map((entry) => ({
+        text: typeof entry === 'string' ? entry : entry.text,
+        className: typeof entry !== 'string' && entry.emphasis ? 'personal-note__emphasis' : 'personal-note__paragraph',
+      })),
+      { text: signoff, className: 'personal-note__promise' },
+      { text: closing, className: 'personal-note__closing' },
+      { text: signature, className: 'personal-note__signature' },
+    ]
+  }, [])
+
+  const graphemes = useMemo(() => lines.map(({ text }) => splitGraphemes(text)), [lines])
+  const totalCharacters = graphemes.reduce((total, line) => total + line.length, 0)
   const [typedCharacters, setTypedCharacters] = useState(reducedMotion ? totalCharacters : 0)
 
   useEffect(() => {
@@ -51,7 +67,7 @@ export default function PersonalNote() {
         count += 1
         setTypedCharacters(count)
         if (count >= totalCharacters) window.clearInterval(interval)
-      }, 18)
+      }, 12)
     }
 
     if (typeof IntersectionObserver === 'undefined') {
@@ -74,11 +90,11 @@ export default function PersonalNote() {
   }, [reducedMotion, totalCharacters])
 
   let remainingCharacters = typedCharacters
-  let activeParagraph = -1
-  const visibleParagraphs = paragraphs.map((paragraph, index) => {
-    const visible = paragraph.slice(0, remainingCharacters).join('')
-    remainingCharacters = Math.max(0, remainingCharacters - paragraph.length)
-    if (visible) activeParagraph = index
+  let activeLine = -1
+  const visibleLines = graphemes.map((line, index) => {
+    const visible = line.slice(0, remainingCharacters).join('')
+    remainingCharacters = Math.max(0, remainingCharacters - line.length)
+    if (visible) activeLine = index
     return visible
   })
 
@@ -92,26 +108,20 @@ export default function PersonalNote() {
         <span className="personal-note__tape" />
         <span className="personal-note__bow" />
         <span className="personal-note__heart-tag">♥</span>
-        {visibleParagraphs.map((paragraph, index) => paragraph && (
+        {visibleLines.map((text, index) => text && (
           <p
-            className={
-              index === 0
-                ? 'personal-note__greeting'
-                : index === content.note.length - 1
-                  ? 'personal-note__promise'
-                  : ''
-            }
-            key={content.note[index]}
+            className={lines[index].className}
+            key={lines[index].text}
           >
-            {paragraph}
-            {typedCharacters < totalCharacters && index === activeParagraph && <span className="typing-caret" />}
+            {text}
+            {typedCharacters < totalCharacters && index === activeLine && <span className="typing-caret" />}
           </p>
         ))}
         <PressedSprig />
         <HeartSeal className="personal-note__seal" />
       </div>
       <div className="visually-hidden">
-        {content.note.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {lines.map((line) => <p key={line.text}>{line.text}</p>)}
       </div>
       <span className="personal-note__caption">{content.ui.notePostscript}</span>
     </section>

@@ -446,13 +446,27 @@ button:focus-visible { outline: 3px solid #dfbd79; outline-offset: 5px; }
   background: linear-gradient(90deg, #8b3a42, #c7a86d 50%, #2f5d46);
   content: ''; pointer-events: none;
 }
-.personal-note__paper p { margin: 0 0 13px; font-family: 'Caveat', cursive; font-size: clamp(1.55rem, 6vw, 2.1rem); line-height: 1.18; white-space: pre-wrap; }
-.personal-note__paper .personal-note__greeting { color: #8c3d43; font-size: clamp(2rem, 7vw, 2.8rem); }
+.personal-note__paper p { margin: 0 0 12px; font-family: 'Caveat', cursive; font-size: clamp(1.32rem, 4.6vw, 1.68rem); line-height: 1.32; white-space: pre-wrap; }
+.personal-note__paper .personal-note__kicker {
+  margin-bottom: 5px; color: #8c3d43; font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 3.2vw, 1.22rem); font-weight: 600; letter-spacing: .05em;
+}
+.personal-note__paper .personal-note__greeting {
+  margin-bottom: 18px; color: #8c3d43; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1;
+}
+.personal-note__paper .personal-note__emphasis {
+  color: #7c333c; font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.35rem, 4.8vw, 1.7rem); font-weight: 700; line-height: 1.35;
+}
 .personal-note__paper .personal-note__promise {
   margin-top: 20px; padding-top: 14px;
   border-top: 1px solid rgba(153, 114, 82, .26);
-  color: #8c3d43; font-size: clamp(1.75rem, 6.4vw, 2.3rem);
+  color: #8c3d43; font-size: clamp(1.75rem, 6.4vw, 2.3rem); line-height: 1.2;
   text-shadow: 0 0 14px rgba(196, 108, 100, .12);
+}
+.personal-note__paper .personal-note__closing { margin-bottom: 2px; font-style: italic; }
+.personal-note__paper .personal-note__signature {
+  margin-bottom: 0; color: #8c3d43; font-size: clamp(1.7rem, 6vw, 2.2rem); font-weight: 500;
 }
 .typing-caret { display: inline-block; height: .9em; margin-left: 2px; border-right: 1px solid currentColor; vertical-align: -.06em; animation: typing-blink .8s steps(2, start) infinite; }
 @keyframes typing-blink { to { visibility: hidden; } }

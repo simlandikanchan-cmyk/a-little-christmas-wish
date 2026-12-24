@@ -61,7 +61,7 @@ export default function BlessingLetter() {
         <div className="letter-paper__folds" aria-hidden="true" />
         <div className="letter-paper__ribbon" aria-hidden="true">
           <span className="letter-paper__bow" />
-          <span className="letter-paper__tag">for Tuli <i>♥</i></span>
+          <span className="letter-paper__tag">for You <i>♥</i></span>
         </div>
         <div className="letter-paper__crest" aria-hidden="true">
           <HollySprig className="letter-holly--flip" />
@@ -92,6 +92,9 @@ export default function BlessingLetter() {
             )
           })}
         </div>
+        <p className="letter-paper__signature" style={{ '--line': content.letter.length - 1 }}>
+          {content.ui.letterSignature} <i>♥</i>
+        </p>
         <HollySprig className="letter-holly--corner" />
         <HeartSeal className="letter-paper__seal" />
       </div>

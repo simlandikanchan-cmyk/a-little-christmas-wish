@@ -306,6 +306,15 @@ button:focus-visible { outline: 3px solid #dfbd79; outline-offset: 5px; }
 }
 .letter-section--visible .letter-copy__farewell { animation: farewell-warmth 4.5s 1.6s ease-in-out infinite alternate; }
 @keyframes farewell-warmth { to { text-shadow: 0 0 18px rgba(196, 108, 100, .3); } }
+.letter-paper__signature {
+  margin: 12px 96px 0 auto; color: #8c3d43; font-family: 'Caveat', cursive;
+  font-size: clamp(1.6rem, 3.5vw, 2.05rem); line-height: 1.1; text-align: right;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+  transition-delay: calc(.35s + var(--line) * .12s);
+}
+.letter-section--visible .letter-paper__signature { opacity: 1; transform: none; }
+.letter-paper__signature i { color: #b05a5c; font-style: normal; font-size: .85em; }
 .heart-seal { display: block; width: 100%; height: 100%; }
 .heart-seal svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 7px rgba(70, 28, 30, .32)); }
 .heart-seal__ring { fill: none; stroke: rgba(246, 214, 160, .58); stroke-width: 1; stroke-dasharray: 3 3; }
@@ -518,7 +527,7 @@ button:focus-visible { outline: 3px solid #dfbd79; outline-offset: 5px; }
   .opening__stars { top: 13%; left: 6%; font-size: 1.05rem; }
   .card-content { padding: 0; }
   .letter-section { padding: 20px 12px 40px; }
-  .letter-paper { padding: 46px 22px 66px 42px; }
+  .letter-paper { padding: 46px 22px 84px 42px; }
   .letter-paper::before { inset: 9px; }
   .letter-paper__ribbon { left: 10px; width: 18px; }
   .letter-paper__bow, .letter-paper__tag { display: none; }
@@ -529,6 +538,7 @@ button:focus-visible { outline: 3px solid #dfbd79; outline-offset: 5px; }
   .letter-paper h2 { font-size: clamp(2.8rem, 12vw, 4.2rem); }
   .letter-copy { font-size: clamp(1.2rem, 4.4vw, 1.4rem); }
   .letter-copy .letter-copy__farewell { font-size: clamp(1.8rem, 7.5vw, 2.2rem); padding: 14px 12px 10px; }
+  .letter-paper__signature { margin-right: 62px; font-size: clamp(1.55rem, 6.2vw, 1.9rem); }
   .ornaments-section { padding-top: 40px; }
   .ornaments-heart-charm { display: none; }
   .ornaments-layout { display: block; width: min(390px, 100%); height: auto; margin-top: 18px; }

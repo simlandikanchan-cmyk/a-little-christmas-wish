@@ -30,7 +30,7 @@ export default function EnvelopeReveal({ onOpen, opening }) {
           >
             <HeartSeal />
           </button>
-          <span className="envelope__tag" aria-hidden="true">for Tuli <i>♥</i></span>
+          <span className="envelope__tag" aria-hidden="true">for You <i>♥</i></span>
         </div>
         <p className="envelope-reveal__prompt" aria-live="polite">
           {opening ? content.ui.envelope : content.ui.openEnvelope}

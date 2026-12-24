@@ -6,6 +6,7 @@ export const content = {
     openingKicker: 'A little something, just for you',
     openingAside: 'Made with a little extra love this Christmas',
     dateMarker: 'December, with love',
+    letterSignature: 'from Kanchan',
     letterKicker: 'A note for the season',
     ornamentsKicker: 'Little wishes to keep',
     ornamentsHeading: 'A few things I hope for you',

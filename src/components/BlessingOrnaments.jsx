@@ -75,6 +75,11 @@ function Branch({ className = '' }) {
       <path d="M8 30c73-4 107-11 178-12 67-1 96 8 163 3 76-7 102-13 170-10 79 4 116 8 182 2 39-3 67-8 91-12" />
       <path d="m83 24-18-15 6 15-20-4m92-5-11-13 2 14m48-2 18-15-8 16 17-5m77 7 17-16-7 17 17-4m74-7 12-14-2 14 17-4m76 1 17-14-7 16 18-5m69 6 13-15-3 17 17-8m70 4 17-13-7 16 18-5" />
       <path d="m134 18-7 14m145-17 5 16m181-22-5 14m160-7-2 14m101-24-5 15" />
+      <g className="ornament-branch-lights" fill="none" stroke="none">
+        <circle cx="65" cy="25" r="2.5" /><circle cx="192" cy="18" r="2" />
+        <circle cx="318" cy="25" r="2.5" /><circle cx="445" cy="17" r="2" />
+        <circle cx="575" cy="21" r="2.5" /><circle cx="712" cy="20" r="2" />
+      </g>
     </svg>
   )
 }
@@ -92,11 +97,13 @@ export default function BlessingOrnaments() {
       aria-labelledby="ornaments-title"
     >
       <div className="ornaments-intro">
+        <div className="ornaments-crest" aria-hidden="true"><span>❧</span><i>♥</i><span>❧</span></div>
         <h2 id="ornaments-title">{content.ui.ornamentsHeading}</h2>
         <p>{content.ui.ornamentsPrompt}</p>
       </div>
       <div className="ornaments-layout">
         <Branch className="ornament-branch-art--desktop" />
+        <span className="ornaments-heart-charm" aria-hidden="true">♥</span>
         {ornamentRows.map((row, rowIndex) => (
           <div className="ornament-row" key={rowIndex}>
             <Branch className="ornament-branch-art--mobile" />
@@ -119,6 +126,7 @@ export default function BlessingOrnaments() {
         {selected !== null && (
           <div className="blessing-tag">
             <span className="blessing-tag__twine" aria-hidden="true" />
+            <span className="blessing-tag__heart" aria-hidden="true">♥</span>
             <p key={selected}>
               <span>{content.ornaments[selected].title}</span>
               {content.ornaments[selected].message}

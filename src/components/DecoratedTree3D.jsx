@@ -42,6 +42,24 @@ function starGeometry() {
   })
 }
 
+function heartGeometry() {
+  const shape = new THREE.Shape()
+  shape.moveTo(0, -0.13)
+  shape.bezierCurveTo(-0.06, -0.07, -0.17, 0.01, -0.17, 0.08)
+  shape.bezierCurveTo(-0.17, 0.16, -0.07, 0.2, 0, 0.1)
+  shape.bezierCurveTo(0.07, 0.2, 0.17, 0.16, 0.17, 0.08)
+  shape.bezierCurveTo(0.17, 0.01, 0.06, -0.07, 0, -0.13)
+  return new THREE.ExtrudeGeometry(shape, {
+    depth: 0.04,
+    bevelEnabled: true,
+    bevelThickness: 0.015,
+    bevelSize: 0.015,
+    bevelSegments: 2,
+  })
+}
+
+const HEART_INDICES = new Set([2, 7, 13])
+
 export default function DecoratedTree3D({ glow, reducedMotion, position: overridePosition, scale: overrideScale }) {
   const { size } = useThree()
   const isPortrait = size.width / size.height < 0.9
@@ -98,8 +116,10 @@ export default function DecoratedTree3D({ glow, reducedMotion, position: overrid
 
   const bulbRef = useRef(null)
   const ornamentRef = useRef(null)
+  const heartsRef = useRef(null)
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const topper = useMemo(starGeometry, [])
+  const hearts = useMemo(heartGeometry, [])
 
   useLayoutEffect(() => {
     const bulbs = bulbRef.current
@@ -119,7 +139,7 @@ export default function DecoratedTree3D({ glow, reducedMotion, position: overrid
     ornaments.forEach((ornament, index) => {
       dummy.position.set(ornament.x, ornament.y, ornament.z)
       dummy.rotation.set(0, 0, 0)
-      dummy.scale.setScalar(1)
+      dummy.scale.setScalar(HEART_INDICES.has(index) ? 0 : 1)
       dummy.updateMatrix()
       baubles.setMatrixAt(index, dummy.matrix)
       baubles.setColorAt(index, new THREE.Color(ornament.color))
@@ -141,9 +161,18 @@ export default function DecoratedTree3D({ glow, reducedMotion, position: overrid
       bulbs.setMatrixAt(index, dummy.matrix)
     })
     bulbs.instanceMatrix.needsUpdate = true
+    if (heartsRef.current) {
+      heartsRef.current.children.forEach((heart, index) => {
+        heart.rotation.y = Math.sin(t * 1.1 + index * 1.3) * 0.35
+        heart.rotation.z = Math.sin(t * 0.9 + index) * 0.08
+      })
+    }
   })
 
-  useEffect(() => () => topper.dispose(), [topper])
+  useEffect(() => () => {
+    topper.dispose()
+    hearts.dispose()
+  }, [topper, hearts])
 
   return (
     <group position={position} scale={[scale, scale, scale]}>
@@ -169,6 +198,28 @@ export default function DecoratedTree3D({ glow, reducedMotion, position: overrid
         <sphereGeometry args={[0.09, 12, 10]} />
         <meshStandardMaterial color="#ffffff" metalness={0.42} roughness={0.32} />
       </instancedMesh>
+
+      <group ref={heartsRef}>
+        {ornaments
+          .map((ornament, index) => ({ ornament, index }))
+          .filter(({ index }) => HEART_INDICES.has(index))
+          .map(({ ornament, index }) => (
+            <mesh
+              key={index}
+              geometry={hearts}
+              position={[ornament.x, ornament.y, ornament.z]}
+              scale={[1.05, 1.05, 1.05]}
+            >
+              <meshStandardMaterial
+                color="#c96c70"
+                emissive="#8c3d43"
+                emissiveIntensity={0.35}
+                metalness={0.3}
+                roughness={0.35}
+              />
+            </mesh>
+          ))}
+      </group>
 
       <instancedMesh ref={bulbRef} args={[undefined, undefined, lights.length]} frustumCulled={false}>
         <sphereGeometry args={[0.048, 8, 8]} />

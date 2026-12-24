@@ -50,10 +50,11 @@ export default function FinalScene() {
       <div className="final-scene__scrim" aria-hidden="true" />
       <div className="final-scene__stitch" aria-hidden="true" />
       <div className="final-scene__content">
+        <span className="final-scene__heart" aria-hidden="true">♥</span>
         <p className="eyebrow">{content.ui.closingKicker}</p>
         {!show3d && <ChristmasTree className="final-scene__tree" glowing />}
         <p className="final-scene__closing">{content.closing}</p>
-        <span className="final-scene__rule" aria-hidden="true">✦</span>
+        <span className="final-scene__rule" aria-hidden="true">♥</span>
         <p className="final-scene__signoff">{content.signoff}</p>
         <span className="final-scene__sparkle" aria-hidden="true">✦</span>
       </div>

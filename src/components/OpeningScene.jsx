@@ -66,7 +66,15 @@ export default function OpeningScene({ onOpen }) {
       </div>
       {supported && <Opening3DLazy onReady={handleReady} reducedMotion={reducedMotion} />}
       <div className="opening__scrim" aria-hidden="true" />
+      <div className="opening__hearts" aria-hidden="true">
+        <span>♥</span><span>✦</span><span>♥</span><span>✦</span><span>♥</span>
+      </div>
       <div className="opening__copy">
+        <div className="opening__crest" aria-hidden="true">
+          <span>❧</span>
+          <i>♥</i>
+          <span>❧</span>
+        </div>
         <p className="eyebrow">{content.ui.openingKicker}</p>
         <h1>{content.heading}</h1>
         <p className="opening__subtitle">{content.subheading}</p>

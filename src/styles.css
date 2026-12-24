@@ -432,7 +432,7 @@ button:focus-visible { outline: 3px solid #dfbd79; outline-offset: 5px; }
 }
 .personal-note--visible { opacity: 1; transform: rotate(1deg); }
 .personal-note__paper {
-  position: relative; padding: 42px clamp(23px, 7vw, 51px) 52px; color: #593f3d;
+  position: relative; padding: 42px clamp(23px, 7vw, 51px) 82px; color: #593f3d;
   background-image:
     radial-gradient(ellipse at 88% 88%, rgba(214, 144, 132, .16), transparent 48%),
     repeating-linear-gradient(0deg, transparent 0 37px, rgba(124, 108, 80, .07) 38px),
@@ -448,6 +448,12 @@ button:focus-visible { outline: 3px solid #dfbd79; outline-offset: 5px; }
 }
 .personal-note__paper p { margin: 0 0 13px; font-family: 'Caveat', cursive; font-size: clamp(1.55rem, 6vw, 2.1rem); line-height: 1.18; white-space: pre-wrap; }
 .personal-note__paper .personal-note__greeting { color: #8c3d43; font-size: clamp(2rem, 7vw, 2.8rem); }
+.personal-note__paper .personal-note__promise {
+  margin-top: 20px; padding-top: 14px;
+  border-top: 1px solid rgba(153, 114, 82, .26);
+  color: #8c3d43; font-size: clamp(1.75rem, 6.4vw, 2.3rem);
+  text-shadow: 0 0 14px rgba(196, 108, 100, .12);
+}
 .typing-caret { display: inline-block; height: .9em; margin-left: 2px; border-right: 1px solid currentColor; vertical-align: -.06em; animation: typing-blink .8s steps(2, start) infinite; }
 @keyframes typing-blink { to { visibility: hidden; } }
 .personal-note__tape {

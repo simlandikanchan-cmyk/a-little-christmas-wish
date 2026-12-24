@@ -93,7 +93,16 @@ export default function PersonalNote() {
         <span className="personal-note__bow" />
         <span className="personal-note__heart-tag">♥</span>
         {visibleParagraphs.map((paragraph, index) => paragraph && (
-          <p className={index === 0 ? 'personal-note__greeting' : ''} key={content.note[index]}>
+          <p
+            className={
+              index === 0
+                ? 'personal-note__greeting'
+                : index === content.note.length - 1
+                  ? 'personal-note__promise'
+                  : ''
+            }
+            key={content.note[index]}
+          >
             {paragraph}
             {typedCharacters < totalCharacters && index === activeParagraph && <span className="typing-caret" />}
           </p>

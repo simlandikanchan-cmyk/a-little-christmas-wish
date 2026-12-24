@@ -62,6 +62,7 @@ export const content = {
     'Ekta chotto wish, Tuli... ❤️',
     'Tomar prottekta din sundor hok, mon ta sobsomoy bhalo thakuk. Tomar sob shopno puron hok, jibone onek happiness ar bhalobasha aso. Nijer khub kheyal rekho, ar tomar oi misti hasita sobsomoy emni thakuk.',
     'You deserve all the happiness in the world. ❤️',
+    'ami sobsmoy tomar pase achi as always..',
   ],
   closing: 'May your world always be filled with warmth, light and happiness.',
   signoff: 'Merry Christmas, Tuli! 🎄❤️',

@@ -70,7 +70,6 @@ export default function BlessingLetter() {
         </div>
         <p className="eyebrow letter-paper__eyebrow">{content.ui.dateMarker}</p>
         <h2 id="letter-title">{content.letter[0]}</h2>
-        <span className="letter-paper__sprig" aria-hidden="true">❧</span>
         <div className="letter-paper__divider" aria-hidden="true">
           <span />
           <i>♥</i>

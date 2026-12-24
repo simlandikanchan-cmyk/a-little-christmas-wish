@@ -97,7 +97,7 @@ export default function BlessingOrnaments() {
       aria-labelledby="ornaments-title"
     >
       <div className="ornaments-intro">
-        <div className="ornaments-crest" aria-hidden="true"><span>❧</span><i>♥</i><span>❧</span></div>
+        <div className="ornaments-crest" aria-hidden="true"><i>♥</i></div>
         <h2 id="ornaments-title">{content.ui.ornamentsHeading}</h2>
         <p>{content.ui.ornamentsPrompt}</p>
       </div>

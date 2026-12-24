@@ -25,8 +25,8 @@ function Sky() {
         side: THREE.BackSide,
         depthWrite: false,
         uniforms: {
-          top: { value: new THREE.Color('#07121c') },
-          bottom: { value: new THREE.Color('#1d332d') },
+          top: { value: new THREE.Color('#101518') },
+          bottom: { value: new THREE.Color('#333b2a') },
         },
         vertexShader: `
           varying vec3 vPosition;
@@ -257,16 +257,16 @@ function Scene({ reducedMotion, glow, starTexture, snowTexture }) {
 
   return (
     <>
-      <color attach="background" args={['#0b1716']} />
-      <fog attach="fog" args={['#0b1716', 14, 36]} />
+      <color attach="background" args={['#151712']} />
+      <fog attach="fog" args={['#151712', 14, 36]} />
       <Sky />
       <Stars texture={starTexture} reducedMotion={reducedMotion} />
-      <ambientLight intensity={0.3} color="#93aebd" />
-      <hemisphereLight args={['#9dbacd', '#26342a', 0.65]} />
-      <directionalLight position={[-6, 8, 6]} intensity={1.05} color="#cfe0ea" />
+      <ambientLight intensity={0.36} color="#d6bd9a" />
+      <hemisphereLight args={['#e2c9a3', '#3b3526', 0.72]} />
+      <directionalLight position={[-6, 8, 6]} intensity={1.12} color="#ffe2b8" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, treeY, 0]}>
         <circleGeometry args={[20, 64]} />
-        <meshStandardMaterial color="#c6cfc0" roughness={1} />
+        <meshStandardMaterial color="#d6cdb4" roughness={1} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[treeX, treeY + 0.05, treeZ]}>
         <planeGeometry args={[9, 9]} />

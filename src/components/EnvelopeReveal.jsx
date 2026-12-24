@@ -8,9 +8,7 @@ export default function EnvelopeReveal({ onOpen, opening }) {
       <div className="envelope-reveal__frame" aria-hidden="true" />
       <div className="envelope-reveal__inner">
         <div className="envelope-reveal__crest" aria-hidden="true">
-          <span>❧</span>
           <i>♥</i>
-          <span>❧</span>
         </div>
         <p className="eyebrow envelope-reveal__kicker">{content.ui.letterKicker}</p>
         <p className="envelope-reveal__date">{content.ui.dateMarker}</p>

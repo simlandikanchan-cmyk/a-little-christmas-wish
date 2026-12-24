@@ -58,8 +58,8 @@ function Sky() {
         side: THREE.BackSide,
         depthWrite: false,
         uniforms: {
-          top: { value: new THREE.Color('#071418') },
-          bottom: { value: new THREE.Color('#20372f') },
+          top: { value: new THREE.Color('#101518') },
+          bottom: { value: new THREE.Color('#333b2a') },
         },
         vertexShader: `
           varying vec3 vPosition;
@@ -273,15 +273,15 @@ function SnowGround({ glow }) {
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[20, 64]} />
-        <meshStandardMaterial color="#c6cfc0" roughness={1} metalness={0} />
+        <meshStandardMaterial color="#d6cdb4" roughness={1} metalness={0} />
       </mesh>
       <mesh position={[0, 0.12, 2.2]} scale={[3.6, 0.5, 2.4]}>
         <sphereGeometry args={[1, 24, 12]} />
-        <meshStandardMaterial color="#d6ddce" roughness={1} />
+        <meshStandardMaterial color="#e2dac5" roughness={1} />
       </mesh>
       <mesh position={[-4.6, 0.1, -1.5]} scale={[4.2, 0.42, 2.8]}>
         <sphereGeometry args={[1, 24, 12]} />
-        <meshStandardMaterial color="#ced6c7" roughness={1} />
+        <meshStandardMaterial color="#dcd3bd" roughness={1} />
       </mesh>
       <mesh position={[3.9, 0.045, 1.2]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[8, 8]} />
@@ -472,14 +472,14 @@ function CameraRig({ reducedMotion }) {
 function Scene({ reducedMotion, glow, starTexture, moonMap, snowTexture }) {
   return (
     <>
-      <color attach="background" args={['#0b1716']} />
-      <fog attach="fog" args={['#0b1716', 16, 38]} />
+      <color attach="background" args={['#151712']} />
+      <fog attach="fog" args={['#151712', 16, 38]} />
       <Sky />
       <Stars texture={starTexture} />
       <Moon glow={glow} map={moonMap} />
-      <ambientLight intensity={0.28} color="#93aebd" />
-      <hemisphereLight args={['#9dbacd', '#26342a', 0.7]} />
-      <directionalLight position={[-6, 8, 6]} intensity={1.15} color="#cfe0ea" />
+      <ambientLight intensity={0.34} color="#d6bd9a" />
+      <hemisphereLight args={['#e2c9a3', '#3b3526', 0.75]} />
+      <directionalLight position={[-6, 8, 6]} intensity={1.18} color="#ffe2b8" />
       <SnowGround glow={glow} />
       <PineForest />
       <Cottage glow={glow} />
